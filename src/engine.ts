@@ -10,6 +10,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { loadPreferences, savePreferences } from './preferences.js';
 import { PromptCancelledError, promptText } from './prompt.js';
+import { registerExtraEngines } from './extensions/engines.js';
 
 // ── Engine registry ────────────────────────────────────────────────────
 
@@ -44,6 +45,7 @@ const KNOWN_ENGINES: Record<string, EngineConfig> = {
 
 /** Order used when auto-detecting. */
 const PREFERENCE_ORDER = ['claude', 'codex'];
+registerExtraEngines(KNOWN_ENGINES, PREFERENCE_ORDER);
 
 // ── Detection ──────────────────────────────────────────────────────────
 
