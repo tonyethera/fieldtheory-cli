@@ -37,6 +37,7 @@ import { canonicalLibraryDir, dataDir, ensureDataDir, isFirstRun, migrateLegacyI
 import { PromptCancelledError, promptText } from './prompt.js';
 import { skillWithFrontmatter, installSkill, uninstallSkill } from './skill.js';
 import { registerCompanionCommands } from './companion-cli.js';
+import { registerExtensions } from './extensions/index.js';
 import { getPathReport } from './field-status.js';
 import { formatAgentContext, getAgentContext } from './agent-context.js';
 import { currentDocumentJson, formatCurrentDocumentSummary, isEditableCurrentSourcePath, readCurrentDocumentContext, readCurrentDocumentSummary } from './current.js';
@@ -3374,6 +3375,8 @@ export function buildCli() {
     const args = ['node', 'ft', 'sync', ...process.argv.slice(4)];
     await program.parseAsync(args);
   });
+
+  registerExtensions(program);
 
   program.on('afterHelp', showCachedUpdateNotice);
 
