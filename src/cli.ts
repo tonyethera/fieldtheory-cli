@@ -38,6 +38,7 @@ import { PromptCancelledError, promptText } from './prompt.js';
 import { skillWithFrontmatter, installSkill, uninstallSkill } from './skill.js';
 import { registerCompanionCommands } from './companion-cli.js';
 import { registerExtensions } from './extensions/index.js';
+import { resolveEnvCookies } from './extensions/env-cookies.js';
 import { getPathReport } from './field-status.js';
 import { formatAgentContext, getAgentContext } from './agent-context.js';
 import { currentDocumentJson, formatCurrentDocumentSummary, isEditableCurrentSourcePath, readCurrentDocumentContext, readCurrentDocumentSummary } from './current.js';
@@ -294,7 +295,7 @@ async function runMediaFetchWithProgress(options: { limit?: number; maxBytes?: n
  * the flag wasn't passed, so callers can fall through to browser extraction.
  */
 export function parseCookieOption(cookies: unknown): { csrfToken?: string; cookieHeader?: string } {
-  if (!cookies || !Array.isArray(cookies) || cookies.length === 0) return {};
+  if (!cookies || !Array.isArray(cookies) || cookies.length === 0) return resolveEnvCookies();
   const csrfToken = String(cookies[0]);
   const authToken = cookies.length > 1 ? String(cookies[1]) : undefined;
   const parts = [`ct0=${csrfToken}`];
