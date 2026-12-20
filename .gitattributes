@@ -1,0 +1,18 @@
+# Normalize text files to LF across Windows and WSL.
+* text=auto eol=lf
+
+# Keep Windows batch scripts as CRLF.
+*.cmd text eol=crlf
+*.bat text eol=crlf
+
+# Treat binary assets and databases as binary.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.ico binary
+*.wasm binary
+*.db binary
+*.sqlite binary
+*.zip binary
+*.gz binary
